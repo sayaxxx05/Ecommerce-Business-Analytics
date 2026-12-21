@@ -1,5 +1,5 @@
 
--- Question 1: Monthly Sales Analysis
+-- Question 1: Monthly Sales Analysis How do monthly sales and revenue change over time?
 
 SELECT
     STRFTIME('%Y-%m', o.order_purchase_timestamp) AS month,
@@ -13,7 +13,7 @@ GROUP BY month
 ORDER BY month;
 
 
--- Question 2: Top Product Categories
+-- Question 2: Top Product Categories Which product categories generate the highest revenue?
 
 SELECT
     p.product_category_name AS category,
@@ -30,7 +30,7 @@ ORDER BY total_revenue DESC
 LIMIT 10;
 
 
--- Question 3: Average Order Value by Region
+-- Question 3: Average Order Value by Region Which regions have the highest average order value?
 
 SELECT
     c.customer_state AS region,
@@ -50,7 +50,7 @@ ORDER BY average_order_value DESC
 LIMIT 10;
 
 
--- Question 4: Repeat Customers
+-- Question 4: Repeat Customers What percentage of customers make repeat purchases?
 
 WITH customer_orders AS (
     SELECT
@@ -73,7 +73,7 @@ SELECT
 FROM customer_orders;
 
 
--- Question 5: Payment Methods
+-- Question 5: Payment Methods Which payment methods are most frequently used?
 
 SELECT
     payment_type,
@@ -89,7 +89,7 @@ GROUP BY payment_type
 ORDER BY total_payments DESC;
 
 
--- Question 6: Delivery Performance
+-- Question 6: Delivery Performance Which regions have the longest delivery times?
 
 SELECT
     c.customer_state AS region,
@@ -120,7 +120,7 @@ ORDER BY avg_delivery_days DESC
 LIMIT 10;
 
 
--- Question 7: Cancellation Rate by Region
+-- Question 7: Cancellation Rate by Region Which regions have the highest order cancellation rates?
 
 SELECT
     c.customer_state AS region,
@@ -147,7 +147,7 @@ ORDER BY cancellation_rate DESC
 LIMIT 10;
 
 
--- Question 8: Monthly Revenue Growth
+-- Question 8: Monthly Revenue Growth How does revenue grow from month to month?
 
 WITH monthly_sales AS (
     SELECT
